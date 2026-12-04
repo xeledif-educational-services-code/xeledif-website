@@ -1,0 +1,6 @@
+# Crawlers only read robots.txt from the ROOT of a domain (https://host/robots.txt).
+# On a project address such as https://host/repo/ this file is not read until the site has its own domain.
+User-agent: *
+Allow: /
+
+Sitemap: https://xeledif-educational-services-code.github.io/xeledif-website/sitemap.xml

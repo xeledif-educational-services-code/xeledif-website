@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>Social preview source</title>
+<!-- Source for the sharing images. Open it in a browser sized 1200x630 and screenshot it to make assets/images/social-preview.png. -->
+<style>
+  @font-face { font-family: "Nunito Sans"; src: url("../assets/fonts/NunitoSans-Variable.woff2") format("woff2"); font-weight: 200 1000; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { display: flex; align-items: center; gap: 24px; padding: 0 64px; background: #EDE9FE; font-family: "Nunito Sans", sans-serif; overflow: hidden; position: relative; }
+  body::before { content: ""; position: absolute; width: 440px; height: 440px; border-radius: 50%; background: #DDD6FE; opacity: .6; right: -140px; top: -200px; }
+  .text { flex: 1.15; position: relative; z-index: 1; }
+  .text img { height: 96px; display: block; margin-bottom: 36px; }
+  h1 { margin: 0 0 20px; font-size: 62px; line-height: 1.1; color: #4C1D95; font-weight: 800; }
+  p { margin: 0; font-size: 28px; color: #1A1A1A; }
+  .art { flex: 1; width: 100%; max-width: 520px; position: relative; z-index: 1; }
+</style></head>
+<body>
+  <div class="text">
+    <img src="../assets/xeledif-wordmark.svg" alt="Xeledif Educational Services">
+    <h1>Helping upper-primary pupils learn with confidence.</h1>
+    <p>Online learning for Primary 4 to Primary 6</p>
+  </div>
+  <img class="art" src="../assets/images/hero-learner.svg" alt="">
+</body></html>

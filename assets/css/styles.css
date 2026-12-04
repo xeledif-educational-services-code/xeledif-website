@@ -137,8 +137,11 @@ a { color: var(--color-primary); }
 
 /* ---- 5. Header and navigation -------------------------------------------- */
 .site-header {
+  position: sticky;                       /* stays at the top while the page scrolls; unlike "fixed" it keeps its place in the layout, so no content hides under it */
+  top: 0;
+  z-index: 50;                            /* above page content, below the skip link (100) */
   border-bottom: 1px solid var(--color-border);
-  background: var(--color-bg);
+  background: var(--color-bg);            /* solid, so scrolling content never shows through */
 }
 .header-inner {
   display: flex;
@@ -304,3 +307,12 @@ a { color: var(--color-primary); }
 
 /* Call-to-action panel: soft tint instead of plain white. */
 .cta-panel { background: var(--tint-lavender); border-color: #C4B5FD; }
+
+/* ---- 13. Sticky-header support ---- */
+/* When a link jumps to a section (like #approach) or the keyboard focuses an element, the browser scrolls it into view.
+   scroll-padding-top leaves room for the sticky header so the target is not hidden underneath it. */
+html { scroll-padding-top: 6rem; }
+
+/* On a short phone screen an open menu could be taller than the screen. This keeps it inside the screen and lets it scroll.
+   The first line is a fallback for browsers without dvh (dynamic viewport height, which accounts for phone browser bars). */
+.js .site-nav.is-open { max-height: calc(100vh - 5.5rem); max-height: calc(100dvh - 5.5rem); overflow-y: auto; }
