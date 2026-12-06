@@ -46,3 +46,16 @@
     if (event.matches) setMenu(false);
   });
 })();
+
+
+// Open the <details> section that a link points to (for example "How it works" on a feature card).
+// Without this, the link would scroll to a closed section and the visitor would have to open it by hand.
+(function () {
+  'use strict';
+  function openTarget() {
+    var el = location.hash ? document.getElementById(location.hash.slice(1)) : null;
+    if (el && el.tagName === 'DETAILS') el.open = true;
+  }
+  window.addEventListener('hashchange', openTarget);   // fires when a link changes the #part of the address
+  openTarget();                                        // also handle a page opened directly at an address with a #part
+})();
