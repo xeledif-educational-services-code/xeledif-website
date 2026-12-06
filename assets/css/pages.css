@@ -124,3 +124,31 @@
 .rating-card h3 { margin: 0 0 0.25rem; font-size: 1.1rem; }
 .rating-card p { margin: 0; }
 @media (min-width: 48em) { .rating-grid { grid-template-columns: repeat(3, 1fr); } }
+
+/* ---- LMS page ---- */
+.tagline { margin: 0 0 0.5rem; font-weight: 700; color: var(--color-primary-dark); }
+.feature-grid--four .feature-card { display: flex; flex-direction: column; }
+.card-link { margin-top: auto; padding-top: var(--space-2); font-weight: 600; }
+@media (min-width: 64em) { .feature-grid--four { grid-template-columns: repeat(4, 1fr); } }
+
+/* Pupils-versus-teachers table. On phones each row becomes its own card, with the column name printed above each answer. */
+.compare-wrap { margin-top: var(--space-3); }
+.compare { width: 100%; border-collapse: collapse; }
+.compare th, .compare td { padding: 0.9rem 1rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--color-border); }
+.compare thead th { background: var(--tint-lavender); color: var(--color-primary-dark); }
+.compare tbody th { font-family: var(--font-heading); }
+@media (max-width: 47.99em) {
+  .compare thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }   /* hidden visually, still read by screen readers */
+  .compare, .compare tbody, .compare tr, .compare th, .compare td { display: block; }
+  .compare tr { margin-bottom: var(--space-2); border: 1px solid var(--color-border); border-radius: var(--radius); overflow: hidden; }
+  .compare tbody th { background: var(--tint-lavender); }
+  .compare td::before { content: attr(data-label); display: block; font-weight: 700; color: var(--color-primary-dark); }
+}
+
+/* Expand/collapse sections use the browser's built-in <details> element: keyboard accessible with no JavaScript. */
+.feature-detail { margin-top: var(--space-2); border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg); }
+.feature-detail summary { padding: var(--space-2) var(--space-3); font-family: var(--font-heading); font-weight: 700; cursor: pointer; }
+.feature-detail[open] summary { border-bottom: 1px solid var(--color-border); }
+.feature-detail-body { padding: var(--space-2) var(--space-3) var(--space-3); }
+
+@media (min-width: 64em) { .showcase--three { grid-template-columns: repeat(3, 1fr); } }
