@@ -152,3 +152,8 @@
 .feature-detail-body { padding: var(--space-2) var(--space-3) var(--space-3); }
 
 @media (min-width: 64em) { .showcase--three { grid-template-columns: repeat(3, 1fr); } }
+
+/* Long-form text (such as the privacy notice): keeps lines to a comfortable reading length. */
+.prose { max-width: 44rem; }
+.prose h2 { margin-top: var(--space-4); font-size: 1.25rem; }
+.prose h2:first-child { margin-top: 0; }

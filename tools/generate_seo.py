@@ -19,7 +19,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 # >>> THE ONE LINE TO CHANGE if the site address changes. It must end with a slash. <<<
 BASE_URL = "https://xeledif-educational-services-code.github.io/xeledif-website/"
 
-PAGES = ["index.html", "about.html", "curriculum.html", "lms.html", "progress-reports.html", "contact.html"]
+PAGES = ["index.html", "about.html", "curriculum.html", "lms.html", "progress-reports.html", "contact.html", "privacy.html"]
 OG_IMAGE = "assets/images/social-preview.png"
 OG_ALT = "Xeledif Educational Services: helping upper-primary pupils learn with confidence."
 
