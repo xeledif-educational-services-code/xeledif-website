@@ -237,7 +237,8 @@ a { color: var(--color-primary); }
 /* ---- 8. Larger screens --------------------------------------------------- */
 @media (min-width: 48em) {           /* about 768px: tablet and up */
   .hero h1 { font-size: 2.5rem; }
-  .footer-grid { grid-template-columns: 2fr 1fr 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }                /* tablets: two columns, with the contact details on a full-width row below */
+  .footer-grid > :nth-child(3) { grid-column: 1 / -1; }
 }
 
 /* Header navigation: the full menu needs about 1100px, so tablets keep the Menu button and
@@ -316,3 +317,12 @@ html { scroll-padding-top: 6rem; }
 /* On a short phone screen an open menu could be taller than the screen. This keeps it inside the screen and lets it scroll.
    The first line is a fallback for browsers without dvh (dynamic viewport height, which accounts for phone browser bars). */
 .js .site-nav.is-open { max-height: calc(100vh - 5.5rem); max-height: calc(100dvh - 5.5rem); overflow-y: auto; }
+
+/* ---- 14. Footer email on one line (footer email) ----
+   The font size shrinks with the screen width (clamp: smallest, preferred, largest) and nowrap forbids line breaks,
+   so the 37-character address never splits. The widest layouts get a wider contact column to match. */
+.footer-list a[href^="mailto:"] { font-size: clamp(0.75rem, 3.6vw, 0.9rem); white-space: nowrap; }
+@media (min-width: 70em) {
+  .footer-grid { grid-template-columns: 1.2fr 1fr 1.4fr; }
+  .footer-grid > :nth-child(3) { grid-column: auto; }
+}
